@@ -45,6 +45,10 @@ def score(
                 "abstention_reason": result.reason,
             }
         )
+    return summarize(rows)
+
+
+def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     supported = [row for row in rows if row["expected_source"] is not None]
     unsupported = [row for row in rows if row["expected_source"] is None]
     answers = [row for row in rows if row["returned_source"] is not None]

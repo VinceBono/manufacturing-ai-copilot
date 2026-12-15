@@ -56,7 +56,8 @@ class Answer(BaseModel):
     status: Literal["answered", "abstained"]
     evidence: str | None = None
     citation: Citation | None = None
-    reason: Literal["no_match", "low_score", "close_matches"] | None = None
+    answer_span: str | None = None
+    reason: Literal["no_match", "low_score", "close_matches", "unsupported_span"] | None = None
     related_sources: tuple[Citation, ...] | None = None
 
 

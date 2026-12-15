@@ -46,6 +46,24 @@ a related source. Inspecting related records is a human review step. One unsuppo
 passed the gate, so the measured evidence supports an evidence-review prototype with limited
 automatic coverage. [Evaluation details](docs/evaluation.md) · [Security and scope](SECURITY.md).
 
+## Optional local extractive reader
+
+The original retrieval gate is the default. An opt-in MiniLM reader evaluates the
+top retrieved passage, identifies an exact answer span and can abstain when its
+null-answer margin is low. The extractor runs locally with the pinned public checkpoint.
+
+```bash
+python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0+cpu'
+python -m pip install -r requirements-qa.txt -c constraints-qa-py312-linux.txt
+python fetch_reader.py
+python evaluate_answerability.py --model-dir models/minilm-squad2
+COPILOT_READER_MODEL=models/minilm-squad2 python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+```
+
+On the original synthetic test, the opt-in reader found the expected source for 9 of 18
+answerable questions, up from 2. On a separate scope probe, it found fewer correct sources
+than the default and accepted more unsupported questions. [Reader comparisons and attribution](docs/answerability.md).
+
 ## License
 
 [MIT](LICENSE). The example catalog, record text and questions were written for this demonstration.

@@ -38,3 +38,30 @@ jobs:
           name: copilot-synthetic-evaluation
           path: artifacts/*.json
           if-no-files-found: error
+  reader:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install optional CPU reader
+        run: |
+          pip install --no-deps --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0+cpu'
+          pip install -r requirements-qa.txt -c constraints-qa-py312-linux.txt
+      - run: python fetch_reader.py
+      - run: python evaluate_answerability.py --model-dir models/minilm-squad2
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: reader-evaluation
+          path: artifacts/reader-evaluation.json
+          if-no-files-found: error

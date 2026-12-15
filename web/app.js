@@ -64,6 +64,12 @@ form.addEventListener("submit", async event => {
     sources.className = "sources";
     if (result.status === "answered") {
       status.textContent = "Quoted from the cited record.";
+      if (result.answer_span) {
+        const span = document.createElement("p");
+        span.className = "source-title";
+        span.textContent = result.answer_span;
+        evidence.append(span);
+      }
       const quote = document.createElement("blockquote");
       quote.textContent = result.evidence;
       evidence.append(quote);
