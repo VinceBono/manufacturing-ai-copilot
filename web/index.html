@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintenance records copilot</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Maintenance records copilot</h1>
+      <p>Search a fictional maintenance library and inspect the source and revision behind each result.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="search-heading">
+        <h2 id="search-heading">Search the library</h2>
+        <form id="lookup-form">
+          <label for="query">Maintenance question</label>
+          <textarea id="query" rows="4" minlength="3" maxlength="512" required></textarea>
+          <button id="submit" type="submit">Find evidence</button>
+        </form>
+        <div class="examples" aria-label="Example questions">
+          <button type="button" data-query="How do I locate a previous battery charging session?">Find a charging record</button>
+          <button type="button" data-query="I want to compare prior vibration readings from the same asset route.">Explore vibration history</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="results-heading">
+        <h2 id="results-heading">Evidence</h2>
+        <p id="status" role="status">Submit a question to see a cited excerpt or related sources to review.</p>
+        <div id="evidence"></div>
+      </section>
+    </div>
+    <footer><a href="/docs">API reference</a></footer>
+  </main>
+</body>
+</html>

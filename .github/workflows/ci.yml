@@ -1,13 +1,40 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -c constraints-py312-linux.txt
+      - run: ruff check && ruff format --check
       - run: python -m pytest -q
       - run: python demo.py
+      - run: python evaluate_copilot.py
+      - name: Exercise the cited lookup API
+        run: |
+          python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8765 &
+          copilot_pid=$!
+          trap 'kill "$copilot_pid"' EXIT
+          curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 1 --max-time 3 \
+            http://127.0.0.1:8765/healthz
+          curl --fail --silent --show-error -H 'Content-Type: application/json' \
+            -d '{"query":"How do I locate a previous battery charging session?"}' \
+            http://127.0.0.1:8765/v1/ask --output artifacts/lookup.json
+          python -c 'import json; from pathlib import Path; response = json.loads(Path("artifacts/lookup.json").read_text()); assert response["status"] == "answered" and response["citation"]["source_id"] == "charging-history"'
+      - name: Upload synthetic evaluation
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: copilot-synthetic-evaluation
+          path: artifacts/*.json
+          if-no-files-found: error

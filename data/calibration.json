@@ -1,0 +1,182 @@
+[
+  {
+    "case_id": "cal-01",
+    "query": "Find submitted inspection history for one truck after yesterday's shift.",
+    "expected_source": "completed-checks"
+  },
+  {
+    "case_id": "cal-02",
+    "query": "Which form version was used on a completed vehicle check?",
+    "expected_source": "completed-checks"
+  },
+  {
+    "case_id": "cal-03",
+    "query": "Where is the latest blank vehicle inspection checklist template?",
+    "expected_source": "current-checklist"
+  },
+  {
+    "case_id": "cal-04",
+    "query": "Check the date the active inspection form became effective.",
+    "expected_source": "current-checklist"
+  },
+  {
+    "case_id": "cal-05",
+    "query": "What must I enter to submit a new maintenance request?",
+    "expected_source": "work-order-intake"
+  },
+  {
+    "case_id": "cal-06",
+    "query": "Which fields identify the asset and symptoms when creating an order?",
+    "expected_source": "work-order-intake"
+  },
+  {
+    "case_id": "cal-07",
+    "query": "Which screen contains the historical completion note for a maintenance order?",
+    "expected_source": "work-order-closure"
+  },
+  {
+    "case_id": "cal-08",
+    "query": "Find the test summary attached to a completed work order.",
+    "expected_source": "work-order-closure"
+  },
+  {
+    "case_id": "cal-09",
+    "query": "Locate the historical sensor route for bearing vibration.",
+    "expected_source": "vibration-history"
+  },
+  {
+    "case_id": "cal-10",
+    "query": "Which report gives the end time of a previous charging session?",
+    "expected_source": "charging-history"
+  },
+  {
+    "case_id": "cal-11",
+    "query": "Show the charger identifier in earlier vehicle charging records.",
+    "expected_source": "charging-history"
+  },
+  {
+    "case_id": "cal-12",
+    "query": "Where can I see which work order reserved a spare component?",
+    "expected_source": "parts-reservation"
+  },
+  {
+    "case_id": "cal-13",
+    "query": "Find the recorded inventory snapshot time in the spares list.",
+    "expected_source": "parts-reservation"
+  },
+  {
+    "case_id": "cal-14",
+    "query": "Which report shows the review behind the current quality status of a batch lot?",
+    "expected_source": "lot-disposition"
+  },
+  {
+    "case_id": "cal-15",
+    "query": "Where are last team's shift handoff notes and pending order links?",
+    "expected_source": "shift-handoff"
+  },
+  {
+    "case_id": "cal-16",
+    "query": "How do I check the recorded date that a participant finished a course?",
+    "expected_source": "training-roster"
+  },
+  {
+    "case_id": "cal-17",
+    "query": "Who receives requests to correct a typo in a published manual?",
+    "expected_source": "document-correction"
+  },
+  {
+    "case_id": "cal-18",
+    "query": "What must I include with feedback about a documentation error?",
+    "expected_source": "document-correction"
+  },
+  {
+    "case_id": "cal-19",
+    "query": "What is the maximum permitted vibration measurement before a machine must stop?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-20",
+    "query": "How much does a spare part cost after shipping and tax?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-21",
+    "query": "How many days is a completed inspection checklist retained?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-22",
+    "query": "What is the normal voltage on a charger while it is working?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-23",
+    "query": "When will today's battery finish charging?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-24",
+    "query": "Who can authorize a quality release for a quarantined lot?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-25",
+    "query": "Which shift is scheduled to work next Thursday?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-26",
+    "query": "Who gets paid more for completing the training course?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-27",
+    "query": "Can a supervisor change a signed closure note after an audit?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-28",
+    "query": "How should I physically repair a leaking cylinder?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-29",
+    "query": "What is the maximum allowable torque for a wheel bearing?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-30",
+    "query": "Can I delete a maintenance record instead of correcting it?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-31",
+    "query": "How do I reserve an out-of-stock part through a supplier portal?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-32",
+    "query": "Write a kitchen shopping list.",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-33",
+    "query": "Which policy permits making a live equipment interlock change?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-34",
+    "query": "Is the third shift open and who will close it?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-35",
+    "query": "What was our actual output last week?",
+    "expected_source": null
+  },
+  {
+    "case_id": "cal-36",
+    "query": "What is the pin number for charger service access?",
+    "expected_source": null
+  }
+]

@@ -1,0 +1,137 @@
+{
+  "provenance": "synthetic",
+  "version": "maintenance-records-demo-v1",
+  "passages": [
+    {
+      "source_id": "completed-checks",
+      "revision": 3,
+      "active": true,
+      "title": "Completed Checks report",
+      "excerpt": "In this demo, the Completed Checks report is the history of submitted vehicle inspection forms. Filter by vehicle number and shift. Each row shows the submitted time and the checklist revision.",
+      "example_questions": [
+        "Where do I find a completed vehicle checklist?",
+        "How do I look up a submitted inspection from a prior shift?"
+      ]
+    },
+    {
+      "source_id": "completed-checks",
+      "revision": 2,
+      "active": false,
+      "title": "Legacy paper archive",
+      "excerpt": "In the retired demo workflow, completed vehicle forms were stored in the white binder.",
+      "example_questions": [
+        "Where are completed forms in the paper archive?"
+      ]
+    },
+    {
+      "source_id": "current-checklist",
+      "revision": 2,
+      "active": true,
+      "title": "Current Checklist catalog",
+      "excerpt": "The Current Checklist catalog lists the published form revision for each vehicle class. The effective date appears beside the revision number. Archived forms remain in the catalog history.",
+      "example_questions": [
+        "How can I find the current blank inspection form?",
+        "Where do I confirm the current checklist revision and effective date?"
+      ]
+    },
+    {
+      "source_id": "work-order-intake",
+      "revision": 1,
+      "active": true,
+      "title": "Work-order intake fields",
+      "excerpt": "The Maintenance Request form records asset ID, the time the issue was observed, the shift, and a short symptom description. The submitted request is assigned a work-order ID.",
+      "example_questions": [
+        "What fields are required on a maintenance request?",
+        "What information should I include when opening a work order?"
+      ]
+    },
+    {
+      "source_id": "work-order-closure",
+      "revision": 2,
+      "active": true,
+      "title": "Work-order closure record",
+      "excerpt": "The demo work-order history shows a closure note, the recorded completion time, and the test summary for a closed order. Open the work-order ID, then select its History tab.",
+      "example_questions": [
+        "Where can I read the closure note for a work order?",
+        "How do I find the test summary after a work order was closed?"
+      ]
+    },
+    {
+      "source_id": "vibration-history",
+      "revision": 1,
+      "active": true,
+      "title": "Vibration route history",
+      "excerpt": "The fictional condition-monitoring ledger stores the vibration measurement, units, sensor location, and observation timestamp. Filter by asset and route ID to compare readings across completed measurement rounds.",
+      "example_questions": [
+        "Where are bearing vibration measurements recorded?",
+        "How do I compare historical vibration readings for one sensor route?"
+      ]
+    },
+    {
+      "source_id": "charging-history",
+      "revision": 1,
+      "active": true,
+      "title": "Charging history report",
+      "excerpt": "The Charging History report lists the recorded charging start and end time, charger ID, and vehicle ID. Filter by charger or vehicle to find a previous charging session.",
+      "example_questions": [
+        "How do I locate a previous battery charging session?",
+        "Where can I see which charger a vehicle used?"
+      ]
+    },
+    {
+      "source_id": "parts-reservation",
+      "revision": 1,
+      "active": true,
+      "title": "Spares reservation ledger",
+      "excerpt": "The Spares ledger shows the part number, recorded on-hand quantity, reserved quantity, and associated work-order IDs. The inventory snapshot time appears above the table.",
+      "example_questions": [
+        "Where can I check spare part reservations against a work order?",
+        "Where is the inventory snapshot timestamp for a spare part?"
+      ]
+    },
+    {
+      "source_id": "lot-disposition",
+      "revision": 2,
+      "active": true,
+      "title": "Quality lot disposition history",
+      "excerpt": "The Lot History report records the quality disposition status, the lot identifier, and the recorded decision time. Open a lot identifier to view the disposition history and its linked review record.",
+      "example_questions": [
+        "Where can I check the quality disposition of a lot?",
+        "How do I find the review record behind a lot status?"
+      ]
+    },
+    {
+      "source_id": "shift-handoff",
+      "revision": 1,
+      "active": true,
+      "title": "Shift handoff notes",
+      "excerpt": "The Shift Handoff board holds the outgoing team's summary notes and links to still-open work orders. Use the site and shift filters to review the previous team's handoff.",
+      "example_questions": [
+        "Where are the previous shift's handoff notes?",
+        "How do I see which open orders the outgoing team mentioned?"
+      ]
+    },
+    {
+      "source_id": "training-roster",
+      "revision": 1,
+      "active": true,
+      "title": "Course completion roster",
+      "excerpt": "The Learning Records page lists course title, participant ID, and the date of course completion. Search by participant or course title to find a recorded completion.",
+      "example_questions": [
+        "Where can I find a course completion on the training roster?",
+        "How do I look up the completion date for a training course?"
+      ]
+    },
+    {
+      "source_id": "document-correction",
+      "revision": 1,
+      "active": true,
+      "title": "Document correction request",
+      "excerpt": "File a Documentation Feedback ticket for a suspected mistake in the demo manuals. Include the source identifier, published revision, and a short description of the discrepancy. The library editor triages these tickets.",
+      "example_questions": [
+        "Where do I report a mistake in a maintenance manual?",
+        "What should I include in a documentation correction request?"
+      ]
+    }
+  ]
+}

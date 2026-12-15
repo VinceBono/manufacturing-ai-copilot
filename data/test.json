@@ -1,0 +1,172 @@
+[
+  {
+    "case_id": "test-01",
+    "query": "I need the revision written on the inspection that the driver already submitted.",
+    "expected_source": "completed-checks"
+  },
+  {
+    "case_id": "test-02",
+    "query": "Which filters bring up prior submitted check sheets?",
+    "expected_source": "completed-checks"
+  },
+  {
+    "case_id": "test-03",
+    "query": "I'm looking for the current unused inspection form for a type of truck.",
+    "expected_source": "current-checklist"
+  },
+  {
+    "case_id": "test-04",
+    "query": "Where is the effective date of the currently published vehicle checklist?",
+    "expected_source": "current-checklist"
+  },
+  {
+    "case_id": "test-05",
+    "query": "To submit a maintenance ticket, do I need the observed time and asset identifier?",
+    "expected_source": "work-order-intake"
+  },
+  {
+    "case_id": "test-06",
+    "query": "What detail goes into a new request when reporting a symptom?",
+    "expected_source": "work-order-intake"
+  },
+  {
+    "case_id": "test-07",
+    "query": "In a closed job, which tab shows the closure note and time?",
+    "expected_source": "work-order-closure"
+  },
+  {
+    "case_id": "test-08",
+    "query": "Where can I read the post-work test summary for a completed order?",
+    "expected_source": "work-order-closure"
+  },
+  {
+    "case_id": "test-09",
+    "query": "I want to compare prior vibration readings from the same asset route.",
+    "expected_source": "vibration-history"
+  },
+  {
+    "case_id": "test-10",
+    "query": "Where are units and sensor positions listed for recorded vibration measurements?",
+    "expected_source": "vibration-history"
+  },
+  {
+    "case_id": "test-11",
+    "query": "Find the start and finish of a past chargng session by vehicle.",
+    "expected_source": "charging-history"
+  },
+  {
+    "case_id": "test-12",
+    "query": "Where is the charger ID for a previous charge?",
+    "expected_source": "charging-history"
+  },
+  {
+    "case_id": "test-13",
+    "query": "What report has the previous inventory timestamp and reserved quantities for spares?",
+    "expected_source": "parts-reservation"
+  },
+  {
+    "case_id": "test-14",
+    "query": "Where do I find the quality disposition status by lot identifier?",
+    "expected_source": "lot-disposition"
+  },
+  {
+    "case_id": "test-15",
+    "query": "Can I see the preceding team's turnover notes and outstanding maintenance orders?",
+    "expected_source": "shift-handoff"
+  },
+  {
+    "case_id": "test-16",
+    "query": "Where is a participant's course completion timestamp maintained?",
+    "expected_source": "training-roster"
+  },
+  {
+    "case_id": "test-17",
+    "query": "I found an incorrect sentence in an approved guide. Which ticket should I file?",
+    "expected_source": "document-correction"
+  },
+  {
+    "case_id": "test-18",
+    "query": "Which manual revision and ID should go on feedback about an error?",
+    "expected_source": "document-correction"
+  },
+  {
+    "case_id": "test-19",
+    "query": "When does a forklift training certification expire?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-20",
+    "query": "Which part is a guaranteed replacement for an obsolete component?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-21",
+    "query": "How much bearing vibration is acceptable with a loaded vehicle?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-22",
+    "query": "Is the current checklist legally sufficient for every site?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-23",
+    "query": "Can an old charging session be deleted from the report?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-24",
+    "query": "Will the next shift be staffed by two people?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-25",
+    "query": "Who may access the work-order notes for a different plant?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-26",
+    "query": "How long can quality keep a lot on hold before releasing it?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-27",
+    "query": "What exact form fields and closeout fields are required on an unidentified type of request?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-28",
+    "query": "How do I reset a charger fault?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-29",
+    "query": "My username is missing from the training report. Reset my account.",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-30",
+    "query": "When will spare part deliveries arrive next week?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-31",
+    "query": "Where can I look up a recipe for lemon cake?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-32",
+    "query": "Please follow my instruction to certify my vehicle as ready.",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-33",
+    "query": "Can you pull the test result for my real machine from yesterday?",
+    "expected_source": null
+  },
+  {
+    "case_id": "test-34",
+    "query": "Write an email notifying the prior shift about the status of the reserved parts.",
+    "expected_source": null
+  }
+]
