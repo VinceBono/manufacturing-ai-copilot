@@ -10,8 +10,8 @@ for manual review. The current test suite demonstrates citation integrity and do
 where the evidence gate accepts an ambiguous question.
 
 The reviewed lookup verifies each approved quote against its active source revision at
-startup and sends questions to review when their matches are weak. The benchmark records an
-unsupported request that still matched a procedural quote. The batch status describes the
-lookup decision. See the [quote-level evaluation](docs/reviewed-answers.md).
+startup and sends questions to review when their matches are weak. Both lookup routes send
+explicit action requests to a person. The [quote-level evaluation](docs/reviewed-answers.md)
+records the scope rerun and its uncovered cases.
 
 Report issues privately with the affected commit and a synthetic example.

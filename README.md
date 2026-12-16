@@ -85,7 +85,7 @@ COPILOT_REVIEW_ENCODER=models/all-MiniLM-L6-v2 python -m uvicorn copilot_api:app
 ```
 
 On the new held-out synthetic set, reviewed MiniLM returned complete quotes for 28 of 39
-supported questions and answered 1 of 19 unsupported questions.
+supported questions and answered zero of 19 unsupported questions in the scope regression rerun.
 [Quote and request-level evaluation](docs/reviewed-answers.md).
 
 ## License

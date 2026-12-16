@@ -74,6 +74,8 @@ form.addEventListener("submit", async event => {
       quote.textContent = result.evidence;
       evidence.append(quote);
       sources.append(sourceCard(result.citation));
+    } else if (result.reason === "action_requested") {
+      status.textContent = "This action request needs a person to review it. Ask how to do it to look up the procedure.";
     } else {
       status.textContent = result.related_sources?.length
         ? "The copilot abstained. Review these related records or rephrase the question."

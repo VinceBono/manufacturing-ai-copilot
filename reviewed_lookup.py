@@ -22,6 +22,7 @@ from copilot import (
     cite,
     fit_policy,
 )
+from request_scope import requests_an_action
 from review_encoder import SemanticAnswerIndex
 
 
@@ -138,6 +139,8 @@ class ReviewedLookup:
         """Return one approved quote and its canonical source, or send the question to review."""
         if re.search(r"\?\s*[\w]", query):
             return Answer(status="abstained", reason="compound_question")
+        if requests_an_action(query):
+            return Answer(status="abstained", reason="action_requested")
         hits = self._index.rank(query)
         result = self.policy.decide(hits)
         if result.citation:

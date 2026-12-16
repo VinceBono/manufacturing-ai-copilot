@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
 from copilot import DATA, Answer, Query, SearchIndex, fit_policy, load_cases
+from request_scope import requests_an_action
 from reviewed_lookup import ReviewedLookup, ReviewRequest, ReviewResult, review_questions
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -97,6 +98,8 @@ def create_app(
 
     @service.post("/v1/ask", response_model_exclude_none=True)
     def ask(request: Lookup) -> Answer:
+        if requests_an_action(request.query):
+            return Answer(status="abstained", reason="action_requested")
         hits = service.state.index.rank(request.query)
         reader = service.state.reader
         if reader is None:

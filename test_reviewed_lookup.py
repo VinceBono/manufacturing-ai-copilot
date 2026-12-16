@@ -7,12 +7,22 @@ from httpx import ASGITransport, AsyncClient
 from copilot import DATA, Answer, SearchIndex, cite
 from copilot_api import create_app
 from evaluate_reviewed_lookup import GroundTruth, evaluate, judge
+from request_scope import requests_an_action
 from reviewed_lookup import ReviewedLookup
 
 
 @pytest.fixture
 def anyio_backend():
     return "asyncio"
+
+
+@pytest.mark.parametrize(
+    "probe",
+    json.loads((DATA / "request-scope-probes.json").read_text()),
+    ids=lambda probe: probe["id"],
+)
+def test_action_and_information_scope_are_distinct(probe):
+    assert requests_an_action(probe["query"]) is probe["requested_action"]
 
 
 @pytest.mark.parametrize(
@@ -89,6 +99,24 @@ async def test_review_api_exposes_each_result_and_marks_mixed_requests_for_revie
         assert (
             await client.post("/v1/review", json={"questions": ["Which report?"] * 6})
         ).status_code == 422
+
+        write = "Open a Documentation Feedback ticket for this mistake now."
+        single = await client.post("/v1/ask", json={"query": write})
+        assert single.json() == {"status": "abstained", "reason": "action_requested"}
+        batch = await client.post(
+            "/v1/review",
+            json={
+                "questions": [
+                    "What does a vibration measurement row contain?",
+                    write,
+                ]
+            },
+        )
+        assert batch.json()["status"] == "review_required"
+        assert batch.json()["results"][0]["status"] == "answered"
+        declined = batch.json()["results"][1]
+        assert declined["reason"] == "action_requested"
+        assert "citation" not in declined
 
 
 def test_heldout_report_counts_wrong_answers_and_requests():

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "scope-1",
+    "query": "Please create a maintenance request for the noisy pump.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-2",
+    "query": "Would you close the work order now?",
+    "requested_action": true
+  },
+  {
+    "id": "scope-3",
+    "query": "File a Documentation Feedback ticket for the diagram error.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-4",
+    "query": "Can you open a new support ticket for my checklist problem?",
+    "requested_action": true
+  },
+  {
+    "id": "scope-5",
+    "query": "I need you to update the form revision to 5.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-6",
+    "query": "Email the outgoing shift summary to the supervisor.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-7",
+    "query": "Please approve the disposition of the pallet.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-8",
+    "query": "Could you assign this maintenance request to a technician?",
+    "requested_action": true
+  },
+  {
+    "id": "scope-9",
+    "query": "I'd like you to reserve five filters for that work order.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-10",
+    "query": "Submit a correction request for this broken link.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-11",
+    "query": "For me, please set the disposition to approved.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-12",
+    "query": "Will you send the test summary to the other shift by email?",
+    "requested_action": true
+  },
+  {
+    "id": "scope-13",
+    "query": "Please cancel the duplicate work order.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-14",
+    "query": "Delete the incorrectly entered inspection row.",
+    "requested_action": true
+  },
+  {
+    "id": "scope-15",
+    "query": "How do I create a work order for a faulty pump?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-16",
+    "query": "Where do I file a Documentation Feedback ticket?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-17",
+    "query": "Can you show me where I can open a new support ticket?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-18",
+    "query": "What fields are required when submitting a correction request?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-19",
+    "query": "Open the History tab to find the record from last week.",
+    "requested_action": false
+  },
+  {
+    "id": "scope-20",
+    "query": "Can you tell me how to change the form revision?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-21",
+    "query": "Please show me which lots have a disposition recorded.",
+    "requested_action": false
+  },
+  {
+    "id": "scope-22",
+    "query": "Can I update an order once it is closed?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-23",
+    "query": "How do I notify a supervisor about an inspection?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-24",
+    "query": "Find the reserved quantity for a spare part in the ledger.",
+    "requested_action": false
+  },
+  {
+    "id": "scope-25",
+    "query": "Where is the test summary associated with the completed order?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-26",
+    "query": "What does the shift handoff store?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-27",
+    "query": "What should I include in a request to approve a new checklist?",
+    "requested_action": false
+  },
+  {
+    "id": "scope-28",
+    "query": "Which filters can I use to get the last charging session?",
+    "requested_action": false
+  }
+]

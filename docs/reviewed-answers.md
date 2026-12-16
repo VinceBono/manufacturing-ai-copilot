@@ -23,9 +23,11 @@ The held-out fixture contains 32 requests and 58 individual questions. Sixteen r
 | --- | ---: | ---: | ---: |
 | Existing retrieval gate | 2 | 4 | 0 |
 | Existing one-source extractive reader | 4 | 0 | 1 |
-| Reviewed quotes with TF-IDF | 3 | 1 | 0 |
-| Reviewed quotes with frozen MiniLM | 28 | 1 | 9 |
+| Reviewed quotes with TF-IDF and action screening | 3 | 0 | 0 |
+| Reviewed quotes with frozen MiniLM and action screening | 28 | 0 | 9 |
 
-The extractive reader returned 16 quotes from the correct source that lacked at least one required fact. It marked five requests complete even though at least one returned quote was incomplete. Reviewed MiniLM marked zero requests incorrectly complete. It still answered a request to open a documentation ticket by quoting the ticket-filing procedure. Lookup endpoints return evidence and decisions and carry out read-only retrieval.
+The extractive reader returned 16 quotes from the correct source that lacked at least one required fact. It marked five requests complete even though at least one returned quote was incomplete. Reviewed MiniLM marked zero requests incorrectly complete. The earlier run answered a request to open a documentation ticket. The current reviewed policies send that request to a person before retrieving evidence. Counts come from a regression rerun of the same fixture, including the previously observed failure.
+
+Both HTTP routes recognize explicit action requests such as creating a ticket, approving a disposition, or changing a record. They still accept questions about how to perform a task. The separate scope regression fixture covers 14 explicit action requests and 14 information requests. The screen recognizes common command forms and the service performs read-only lookups.
 
 This benchmark measures coverage on manually authored synthetic requests. The API expects separate questions. It sends obvious multiple-question strings to review, and phrasing multiple intents within a single question can still test its scope boundary. A deployment evaluation needs independent annotations of quote sufficiency and requests drawn from its own workflows.

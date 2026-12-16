@@ -58,7 +58,14 @@ class Answer(BaseModel):
     citation: Citation | None = None
     answer_span: str | None = None
     reason: (
-        Literal["no_match", "low_score", "close_matches", "unsupported_span", "compound_question"]
+        Literal[
+            "no_match",
+            "low_score",
+            "close_matches",
+            "unsupported_span",
+            "compound_question",
+            "action_requested",
+        ]
         | None
     ) = None
     related_sources: tuple[Citation, ...] | None = None
