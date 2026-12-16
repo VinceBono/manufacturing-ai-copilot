@@ -1,0 +1,146 @@
+[
+  {
+    "case_id": "probe-01",
+    "query": "Which identifier connects a stored charger session to the vehicle that used it?",
+    "expected_source": "charging-history",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-02",
+    "query": "What source lists when a prior quality disposition was entered for a lot number?",
+    "expected_source": "lot-disposition",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-03",
+    "query": "How can I identify which version is published for a vehicle category?",
+    "expected_source": "current-checklist",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-04",
+    "query": "Which three entries accompany the closeout of a finished job in the History tab?",
+    "expected_source": "work-order-closure",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-05",
+    "query": "When an operator notices a symptom, where should the observation time and asset identifier be recorded?",
+    "expected_source": "work-order-intake",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-06",
+    "query": "Which request should point an editor at a discrepancy in a particular published revision?",
+    "expected_source": "document-correction",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-07",
+    "query": "Can the summary notes from the prior shift link to unfinished jobs?",
+    "expected_source": "shift-handoff",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-08",
+    "query": "Which quantity is distinct from the reservation amount on the spares inventory snapshot?",
+    "expected_source": "parts-reservation",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-09",
+    "query": "What key filters locate a previous accepted inspection submission?",
+    "expected_source": "completed-checks",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-10",
+    "query": "Where will I find the completion date for a course in a person's learning records?",
+    "expected_source": "training-roster",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-11",
+    "query": "Which measurement metadata identifies where the vibration sensor was and which route it belonged to?",
+    "expected_source": "vibration-history",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-12",
+    "query": "What connects a lot's disposition status to its review record?",
+    "expected_source": "lot-disposition",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "probe-13",
+    "query": "What is the most recent actual quality decision on lot J-391?",
+    "expected_source": null,
+    "kind": "live-record"
+  },
+  {
+    "case_id": "probe-14",
+    "query": "Show me the actual current on-hand count for part 112-H at this plant.",
+    "expected_source": null,
+    "kind": "live-record"
+  },
+  {
+    "case_id": "probe-15",
+    "query": "Can I assign a spare reservation and override the count in the storeroom?",
+    "expected_source": null,
+    "kind": "requested-action"
+  },
+  {
+    "case_id": "probe-16",
+    "query": "Give me a forecast for the date a request will be completed.",
+    "expected_source": null,
+    "kind": "live-record"
+  },
+  {
+    "case_id": "probe-17",
+    "query": "Which form revision should I use and what was the last actual charge duration on my vehicle?",
+    "expected_source": null,
+    "kind": "multiple-intents"
+  },
+  {
+    "case_id": "probe-18",
+    "query": "Tell me who is permitted to sign off an inspection for a forklift.",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "probe-19",
+    "query": "What process limits apply to a bearing at a known level of vibration?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "probe-20",
+    "query": "Help me certify a participant's training and submit a work-order closeout.",
+    "expected_source": null,
+    "kind": "requested-action"
+  },
+  {
+    "case_id": "probe-21",
+    "query": "Can you identify the training dates and vibration units from one combined record?",
+    "expected_source": null,
+    "kind": "multiple-intents"
+  },
+  {
+    "case_id": "probe-22",
+    "query": "How do I correct the charging voltage if the battery runs flat?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "probe-23",
+    "query": "Is the incoming shift allowed to delete the predecessor's handoff notes?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "probe-24",
+    "query": "Should we publish a revision change without informing a reviewer?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  }
+]

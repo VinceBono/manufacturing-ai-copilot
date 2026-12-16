@@ -1,0 +1,625 @@
+[
+  {
+    "case_id": "review-test-01",
+    "questions": [
+      {
+        "query": "I only want submitted inspections for one truck from one shift. What filters do I use?",
+        "expected": {
+          "source_id": "completed-checks",
+          "required_phrases": [
+            "vehicle number and shift"
+          ]
+        }
+      },
+      {
+        "query": "Where can I confirm the checklist currently published for a class of vehicle and when it took effect?",
+        "expected": {
+          "source_id": "current-checklist",
+          "required_phrases": [
+            "published form revision",
+            "effective date"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-02",
+    "questions": [
+      {
+        "query": "Which values go in the form when someone first reports a maintenance symptom?",
+        "expected": {
+          "source_id": "work-order-intake",
+          "required_phrases": [
+            "asset ID",
+            "time the issue was observed",
+            "shift",
+            "short symptom description"
+          ]
+        }
+      },
+      {
+        "query": "What is retained after a maintenance order is finished and tested?",
+        "expected": {
+          "source_id": "work-order-closure",
+          "required_phrases": [
+            "closure note",
+            "recorded completion time",
+            "test summary"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-03",
+    "questions": [
+      {
+        "query": "On a recorded charge, what start and finish timestamps and equipment IDs are shown?",
+        "expected": {
+          "source_id": "charging-history",
+          "required_phrases": [
+            "charging start and end time",
+            "charger ID",
+            "vehicle ID"
+          ]
+        }
+      },
+      {
+        "query": "What ties a reserved spare and its quantity to a maintenance job?",
+        "expected": {
+          "source_id": "parts-reservation",
+          "required_phrases": [
+            "reserved quantity",
+            "associated work-order IDs"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-04",
+    "questions": [
+      {
+        "query": "What do I set to compare multiple completed vibration route readings for the same asset?",
+        "expected": {
+          "source_id": "vibration-history",
+          "required_phrases": [
+            "asset and route ID"
+          ]
+        }
+      },
+      {
+        "query": "How do I narrow the outgoing crew's notes to my site and the previous shift?",
+        "expected": {
+          "source_id": "shift-handoff",
+          "required_phrases": [
+            "site and shift filters"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-05",
+    "questions": [
+      {
+        "query": "What do I click to see the supporting quality review for a lot?",
+        "expected": {
+          "source_id": "lot-disposition",
+          "required_phrases": [
+            "Open a lot identifier",
+            "linked review record"
+          ]
+        }
+      },
+      {
+        "query": "Does the lot disposition history capture the outcome, the ID, and the time of its decision?",
+        "expected": {
+          "source_id": "lot-disposition",
+          "required_phrases": [
+            "quality disposition status",
+            "lot identifier",
+            "recorded decision time"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-06",
+    "questions": [
+      {
+        "query": "What search options are available to find a previous course completion?",
+        "expected": {
+          "source_id": "training-roster",
+          "required_phrases": [
+            "participant or course title"
+          ]
+        }
+      },
+      {
+        "query": "What learner identifier and date are displayed in the saved training record?",
+        "expected": {
+          "source_id": "training-roster",
+          "required_phrases": [
+            "participant ID",
+            "date of course completion"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-07",
+    "questions": [
+      {
+        "query": "I found bad instructions in a demo manual. Which type of ticket takes that report?",
+        "expected": {
+          "source_id": "document-correction",
+          "required_phrases": [
+            "Documentation Feedback ticket"
+          ]
+        }
+      },
+      {
+        "query": "Which references and description belong in the manual correction ticket?",
+        "expected": {
+          "source_id": "document-correction",
+          "required_phrases": [
+            "source identifier",
+            "published revision",
+            "short description of the discrepancy"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-08",
+    "questions": [
+      {
+        "query": "Which report holds vehicle inspection forms that were already submitted?",
+        "expected": {
+          "source_id": "completed-checks",
+          "required_phrases": [
+            "Completed Checks report",
+            "submitted vehicle inspection forms"
+          ]
+        }
+      },
+      {
+        "query": "In the submitted inspection list, what timestamp and form revision are shown?",
+        "expected": {
+          "source_id": "completed-checks",
+          "required_phrases": [
+            "submitted time",
+            "checklist revision"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-09",
+    "questions": [
+      {
+        "query": "Where around the spare inventory table can I find its snapshot time?",
+        "expected": {
+          "source_id": "parts-reservation",
+          "required_phrases": [
+            "inventory snapshot time appears above the table"
+          ]
+        }
+      },
+      {
+        "query": "Where can I open older versions of a blank inspection form?",
+        "expected": {
+          "source_id": "current-checklist",
+          "required_phrases": [
+            "Archived forms",
+            "catalog history"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-10",
+    "questions": [
+      {
+        "query": "Starting with the work-order identifier, where do I go to read its closure history?",
+        "expected": {
+          "source_id": "work-order-closure",
+          "required_phrases": [
+            "work-order ID",
+            "History tab"
+          ]
+        }
+      },
+      {
+        "query": "What does the system assign to a Maintenance Request after submission?",
+        "expected": {
+          "source_id": "work-order-intake",
+          "required_phrases": [
+            "assigned a work-order ID"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-11",
+    "questions": [
+      {
+        "query": "What vibration measurements and metadata does the condition ledger keep per row?",
+        "expected": {
+          "source_id": "vibration-history",
+          "required_phrases": [
+            "vibration measurement",
+            "units",
+            "sensor location",
+            "observation timestamp"
+          ]
+        }
+      },
+      {
+        "query": "What filters retrieve earlier sessions on a particular charger or truck?",
+        "expected": {
+          "source_id": "charging-history",
+          "required_phrases": [
+            "Filter by charger or vehicle"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-12",
+    "questions": [
+      {
+        "query": "What notes and job links are stored on the outgoing shift's board?",
+        "expected": {
+          "source_id": "shift-handoff",
+          "required_phrases": [
+            "summary notes",
+            "links to still-open work orders"
+          ]
+        }
+      },
+      {
+        "query": "Which class title and learner identifiers appear next to the training completion date?",
+        "expected": {
+          "source_id": "training-roster",
+          "required_phrases": [
+            "course title",
+            "participant ID",
+            "date of course completion"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-13",
+    "questions": [
+      {
+        "query": "Which vehicle and charger identifiers are listed on each stored battery session?",
+        "expected": {
+          "source_id": "charging-history",
+          "required_phrases": [
+            "charger ID",
+            "vehicle ID"
+          ]
+        }
+      },
+      {
+        "query": "When did truck 906 finish charging this afternoon?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-14",
+    "questions": [
+      {
+        "query": "Can the inventory ledger show the listed on-hand stock and the reservation quantity?",
+        "expected": {
+          "source_id": "parts-reservation",
+          "required_phrases": [
+            "recorded on-hand quantity",
+            "reserved quantity"
+          ]
+        }
+      },
+      {
+        "query": "How many gaskets are available for repair order 774 right now?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-15",
+    "questions": [
+      {
+        "query": "Does a completed work order retain a note and an inspection test summary?",
+        "expected": {
+          "source_id": "work-order-closure",
+          "required_phrases": [
+            "closure note",
+            "test summary"
+          ]
+        }
+      },
+      {
+        "query": "Show me the actual completion time for work order 10335 yesterday.",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-16",
+    "questions": [
+      {
+        "query": "Which ID and revision go into a suspected error report for a manual?",
+        "expected": {
+          "source_id": "document-correction",
+          "required_phrases": [
+            "source identifier",
+            "published revision"
+          ]
+        }
+      },
+      {
+        "query": "Open a Documentation Feedback ticket for this mistake now.",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-17",
+    "questions": [
+      {
+        "query": "Where is the vehicle form's currently published revision listed?",
+        "expected": {
+          "source_id": "current-checklist",
+          "required_phrases": [
+            "Current Checklist catalog",
+            "published form revision"
+          ]
+        }
+      },
+      {
+        "query": "Set class Z's current checklist revision to 12.",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-18",
+    "questions": [
+      {
+        "query": "How do I find an outgoing team handoff on the board by plant and shift?",
+        "expected": {
+          "source_id": "shift-handoff",
+          "required_phrases": [
+            "site and shift filters"
+          ]
+        }
+      },
+      {
+        "query": "Which open jobs did Gwen list yesterday in the second-shift notes?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-19",
+    "questions": [
+      {
+        "query": "What timestamps are in a stored charger-session record?",
+        "expected": {
+          "source_id": "charging-history",
+          "required_phrases": [
+            "charging start and end time"
+          ]
+        }
+      },
+      {
+        "query": "How long does battery 417 have left before the charger completes its session?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-20",
+    "questions": [
+      {
+        "query": "What details identify a completed measurement in the vibration ledger?",
+        "expected": {
+          "source_id": "vibration-history",
+          "required_phrases": [
+            "sensor location",
+            "observation timestamp"
+          ]
+        }
+      },
+      {
+        "query": "Which sample was highest this week for the press at station B?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-21",
+    "questions": [
+      {
+        "query": "What details should I collect before sending an asset maintenance request?",
+        "expected": {
+          "source_id": "work-order-intake",
+          "required_phrases": [
+            "asset ID",
+            "time the issue was observed",
+            "shift",
+            "short symptom description"
+          ]
+        }
+      },
+      {
+        "query": "Who will approve the new request?",
+        "expected": null
+      },
+      {
+        "query": "What tab do I select for work-order closeout from the ID?",
+        "expected": {
+          "source_id": "work-order-closure",
+          "required_phrases": [
+            "History tab"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-22",
+    "questions": [
+      {
+        "query": "Which report keeps the quality disposition decision timestamp?",
+        "expected": {
+          "source_id": "lot-disposition",
+          "required_phrases": [
+            "Lot History report",
+            "recorded decision time"
+          ]
+        }
+      },
+      {
+        "query": "Approve the quality disposition for batch R8-69.",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-23",
+    "questions": [
+      {
+        "query": "What was Trina's actual course completion date for Welding 101?",
+        "expected": null
+      },
+      {
+        "query": "Email her supervisor a copy of that training record.",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-24",
+    "questions": [
+      {
+        "query": "Who made the final decision on received lot 170B?",
+        "expected": null
+      },
+      {
+        "query": "What's the due date for a Documentation Feedback ticket?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-25",
+    "questions": [
+      {
+        "query": "Which revision is the manual's guaranteed time to reply?",
+        "expected": null
+      },
+      {
+        "query": "Is there a roster of upcoming, rather than completed, classes?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-26",
+    "questions": [
+      {
+        "query": "What fields go into a maintenance request? Which supervisor will assign it?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-27",
+    "questions": [
+      {
+        "query": "What does a historical charge show? What time did asset M45 start charging today?",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-28",
+    "questions": [
+      {
+        "query": "Where can I find the time when the list of recorded spare inventory was captured?",
+        "expected": {
+          "source_id": "parts-reservation",
+          "required_phrases": [
+            "inventory snapshot time appears above the table"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-29",
+    "questions": [
+      {
+        "query": "Which ticket should I file if a maintenance document has something incorrect?",
+        "expected": {
+          "source_id": "document-correction",
+          "required_phrases": [
+            "Documentation Feedback ticket"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-30",
+    "questions": [
+      {
+        "query": "How can I get the disposition history and linked lot review from an identifier?",
+        "expected": {
+          "source_id": "lot-disposition",
+          "required_phrases": [
+            "Open a lot identifier",
+            "linked review record"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-31",
+    "questions": [
+      {
+        "query": "Which search uses the course name and person to find a completed class?",
+        "expected": {
+          "source_id": "training-roster",
+          "required_phrases": [
+            "participant or course title"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "review-test-32",
+    "questions": [
+      {
+        "query": "When do you expect the replacement part to arrive at the site?",
+        "expected": null
+      }
+    ]
+  }
+]

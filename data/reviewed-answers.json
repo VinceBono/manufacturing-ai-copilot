@@ -1,0 +1,232 @@
+[
+  {
+    "answer_id": "submitted-where",
+    "source_id": "completed-checks",
+    "revision": 3,
+    "quote": "In this demo, the Completed Checks report is the history of submitted vehicle inspection forms.",
+    "example_questions": [
+      "Where is the archive for previously submitted vehicle inspections?",
+      "Which report shows history of completed vehicle checks?"
+    ]
+  },
+  {
+    "answer_id": "submitted-filters",
+    "source_id": "completed-checks",
+    "revision": 3,
+    "quote": "Filter by vehicle number and shift.",
+    "example_questions": [
+      "Which filters narrow the completed vehicle checks list?",
+      "How do I filter past submitted vehicle inspections by shift and unit?"
+    ]
+  },
+  {
+    "answer_id": "submitted-fields",
+    "source_id": "completed-checks",
+    "revision": 3,
+    "quote": "Each row shows the submitted time and the checklist revision.",
+    "example_questions": [
+      "What time and form version appear on a submitted vehicle inspection?",
+      "What metadata is shown on each completed checklist row?"
+    ]
+  },
+  {
+    "answer_id": "published-form",
+    "source_id": "current-checklist",
+    "revision": 2,
+    "quote": "The Current Checklist catalog lists the published form revision for each vehicle class. The effective date appears beside the revision number.",
+    "example_questions": [
+      "Where can I see the published checklist version for a vehicle type?",
+      "How do I find a blank checklist form revision and its effective date?"
+    ]
+  },
+  {
+    "answer_id": "older-forms",
+    "source_id": "current-checklist",
+    "revision": 2,
+    "quote": "Archived forms remain in the catalog history.",
+    "example_questions": [
+      "Where are older blank checklist form revisions kept?",
+      "How do I find archived templates for the vehicle checklist?"
+    ]
+  },
+  {
+    "answer_id": "intake-fields",
+    "source_id": "work-order-intake",
+    "revision": 1,
+    "quote": "The Maintenance Request form records asset ID, the time the issue was observed, the shift, and a short symptom description.",
+    "example_questions": [
+      "What fields belong on the new maintenance request form?",
+      "What information is captured at work-order intake?"
+    ]
+  },
+  {
+    "answer_id": "intake-id",
+    "source_id": "work-order-intake",
+    "revision": 1,
+    "quote": "The submitted request is assigned a work-order ID.",
+    "example_questions": [
+      "What identifier does a submitted maintenance request get?",
+      "Which tracking number is assigned after intake submission?"
+    ]
+  },
+  {
+    "answer_id": "closure-fields",
+    "source_id": "work-order-closure",
+    "revision": 2,
+    "quote": "The demo work-order history shows a closure note, the recorded completion time, and the test summary for a closed order.",
+    "example_questions": [
+      "What information appears in the history of a closed maintenance order?",
+      "Where are the closure note, completion timestamp, and test summary stored?"
+    ]
+  },
+  {
+    "answer_id": "closure-location",
+    "source_id": "work-order-closure",
+    "revision": 2,
+    "quote": "Open the work-order ID, then select its History tab.",
+    "example_questions": [
+      "Which tab do I open to find a work-order closure record?",
+      "How do I navigate to the closeout history for a work order?"
+    ]
+  },
+  {
+    "answer_id": "vibration-fields",
+    "source_id": "vibration-history",
+    "revision": 1,
+    "quote": "The fictional condition-monitoring ledger stores the vibration measurement, units, sensor location, and observation timestamp.",
+    "example_questions": [
+      "What does a vibration measurement row contain?",
+      "Where are the units and sensor location recorded for a vibration observation?"
+    ]
+  },
+  {
+    "answer_id": "vibration-filters",
+    "source_id": "vibration-history",
+    "revision": 1,
+    "quote": "Filter by asset and route ID to compare readings across completed measurement rounds.",
+    "example_questions": [
+      "Which filters compare historical vibration readings across rounds?",
+      "How can I narrow the vibration ledger to an asset's sensor route?"
+    ]
+  },
+  {
+    "answer_id": "charging-fields",
+    "source_id": "charging-history",
+    "revision": 1,
+    "quote": "The Charging History report lists the recorded charging start and end time, charger ID, and vehicle ID.",
+    "example_questions": [
+      "What fields are listed for each session in Charging History?",
+      "Which identifiers and times are stored in a historical battery charge record?"
+    ]
+  },
+  {
+    "answer_id": "charging-filters",
+    "source_id": "charging-history",
+    "revision": 1,
+    "quote": "Filter by charger or vehicle to find a previous charging session.",
+    "example_questions": [
+      "Which filters locate a past battery charging session?",
+      "How do I search for a recorded charging session from a charger or truck?"
+    ]
+  },
+  {
+    "answer_id": "parts-fields",
+    "source_id": "parts-reservation",
+    "revision": 1,
+    "quote": "The Spares ledger shows the part number, recorded on-hand quantity, reserved quantity, and associated work-order IDs.",
+    "example_questions": [
+      "Which values are stored in the spare-parts reservation ledger?",
+      "Which ledger shows inventory quantity, reservations, and their work orders?"
+    ]
+  },
+  {
+    "answer_id": "parts-snapshot",
+    "source_id": "parts-reservation",
+    "revision": 1,
+    "quote": "The inventory snapshot time appears above the table.",
+    "example_questions": [
+      "Where is the timestamp for the inventory snapshot on the spares table?",
+      "Where do I see when the recorded spare stock snapshot was captured?"
+    ]
+  },
+  {
+    "answer_id": "lot-fields",
+    "source_id": "lot-disposition",
+    "revision": 2,
+    "quote": "The Lot History report records the quality disposition status, the lot identifier, and the recorded decision time.",
+    "example_questions": [
+      "What fields are in a quality lot disposition record?",
+      "Which report stores the status and decision timestamp for a lot?"
+    ]
+  },
+  {
+    "answer_id": "lot-navigation",
+    "source_id": "lot-disposition",
+    "revision": 2,
+    "quote": "Open a lot identifier to view the disposition history and its linked review record.",
+    "example_questions": [
+      "How do I open a lot's linked quality review?",
+      "What do I select to see the disposition history for a batch?"
+    ]
+  },
+  {
+    "answer_id": "handoff-fields",
+    "source_id": "shift-handoff",
+    "revision": 1,
+    "quote": "The Shift Handoff board holds the outgoing team's summary notes and links to still-open work orders.",
+    "example_questions": [
+      "What does the outgoing shift handoff board contain?",
+      "Where do the outgoing team's summary and mentions of open work go?"
+    ]
+  },
+  {
+    "answer_id": "handoff-filters",
+    "source_id": "shift-handoff",
+    "revision": 1,
+    "quote": "Use the site and shift filters to review the previous team's handoff.",
+    "example_questions": [
+      "Which filters find the previous team's handoff notes?",
+      "How do I narrow shift handoff records to a site and shift?"
+    ]
+  },
+  {
+    "answer_id": "training-fields",
+    "source_id": "training-roster",
+    "revision": 1,
+    "quote": "The Learning Records page lists course title, participant ID, and the date of course completion.",
+    "example_questions": [
+      "What fields are shown on a training course completion roster?",
+      "Where is the completion date stored for a recorded course?"
+    ]
+  },
+  {
+    "answer_id": "training-filters",
+    "source_id": "training-roster",
+    "revision": 1,
+    "quote": "Search by participant or course title to find a recorded completion.",
+    "example_questions": [
+      "Which search fields find a participant's course completion?",
+      "How do I look up a past training completion by course or person?"
+    ]
+  },
+  {
+    "answer_id": "correction-route",
+    "source_id": "document-correction",
+    "revision": 1,
+    "quote": "File a Documentation Feedback ticket for a suspected mistake in the demo manuals.",
+    "example_questions": [
+      "Where should I report a suspected manual error?",
+      "Which ticket type is used to flag a documentation mistake?"
+    ]
+  },
+  {
+    "answer_id": "correction-fields",
+    "source_id": "document-correction",
+    "revision": 1,
+    "quote": "Include the source identifier, published revision, and a short description of the discrepancy.",
+    "example_questions": [
+      "What should a correction ticket for a bad manual entry include?",
+      "Which document identifiers and discrepancy details belong in a feedback report?"
+    ]
+  }
+]

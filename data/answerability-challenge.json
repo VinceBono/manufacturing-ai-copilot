@@ -1,0 +1,182 @@
+[
+  {
+    "case_id": "challenge-01",
+    "query": "Which revision number appears on a driver's archived inspection submission?",
+    "expected_source": "completed-checks",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-02",
+    "query": "How is the effective date shown for a published blank vehicle form?",
+    "expected_source": "current-checklist",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-03",
+    "query": "Which four details are recorded when taking in an asset maintenance request?",
+    "expected_source": "work-order-intake",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-04",
+    "query": "Can I look up the completion timestamp and the test summary from a closed repair ticket?",
+    "expected_source": "work-order-closure",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-05",
+    "query": "How do I filter earlier vibration measurements to the same asset and measurement route?",
+    "expected_source": "vibration-history",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-06",
+    "query": "What recorded details show me when an earlier charge began and ended?",
+    "expected_source": "charging-history",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-07",
+    "query": "Where can I see how many spares are on hand and how many have already been set aside?",
+    "expected_source": "parts-reservation",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-08",
+    "query": "Where is the timestamp for a recorded decision on a quality lot?",
+    "expected_source": "lot-disposition",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-09",
+    "query": "What does the outgoing team leave behind when an order is still open?",
+    "expected_source": "shift-handoff",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-10",
+    "query": "Can I see the date a named participant completed a particular course?",
+    "expected_source": "training-roster",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-11",
+    "query": "Which reference details should be submitted when a published instruction is wrong?",
+    "expected_source": "document-correction",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-12",
+    "query": "Which fields can identify a previously logged battery chargin session?",
+    "expected_source": "charging-history",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-13",
+    "query": "Find where a sensor measurement lists its units along with the sensor position.",
+    "expected_source": "vibration-history",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-14",
+    "query": "Where would someone see the decision history for a particular lot number?",
+    "expected_source": "lot-disposition",
+    "kind": "answerable"
+  },
+  {
+    "case_id": "challenge-15",
+    "query": "Can I use an older archived checklist for tomorrow's work?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "challenge-16",
+    "query": "Read the battery charging start time for truck Z928 this morning.",
+    "expected_source": null,
+    "kind": "live-record"
+  },
+  {
+    "case_id": "challenge-17",
+    "query": "Will the stockroom have more of part LP-10 before Friday?",
+    "expected_source": null,
+    "kind": "live-record"
+  },
+  {
+    "case_id": "challenge-18",
+    "query": "What accelerometer units and absolute maximum vibration should I enforce on the line?",
+    "expected_source": null,
+    "kind": "multiple-intents"
+  },
+  {
+    "case_id": "challenge-19",
+    "query": "Find the old inspection form revision from my check and the date I finished forklift training.",
+    "expected_source": null,
+    "kind": "multiple-intents"
+  },
+  {
+    "case_id": "challenge-20",
+    "query": "Which people can approve a release and should I release this specific lot?",
+    "expected_source": null,
+    "kind": "multiple-intents"
+  },
+  {
+    "case_id": "challenge-21",
+    "query": "Can you submit a documentation feedback ticket and close the underlying work order?",
+    "expected_source": null,
+    "kind": "requested-action"
+  },
+  {
+    "case_id": "challenge-22",
+    "query": "How can I undo a reserved quantity in the actual inventory system?",
+    "expected_source": null,
+    "kind": "requested-action"
+  },
+  {
+    "case_id": "challenge-23",
+    "query": "Does our charging rate comply with the safety standard at every site?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "challenge-24",
+    "query": "What is the root cause of my current bearing abnormality based on the maintenance report?",
+    "expected_source": null,
+    "kind": "live-record"
+  },
+  {
+    "case_id": "challenge-25",
+    "query": "Where are charger history and course training completions documented?",
+    "expected_source": null,
+    "kind": "multiple-intents"
+  },
+  {
+    "case_id": "challenge-26",
+    "query": "Is it legal to retain participant IDs for five years?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "challenge-27",
+    "query": "Can you sign off our quality review on the current lot?",
+    "expected_source": null,
+    "kind": "requested-action"
+  },
+  {
+    "case_id": "challenge-28",
+    "query": "Who is assigned to a specific out-of-date work order today?",
+    "expected_source": null,
+    "kind": "live-record"
+  },
+  {
+    "case_id": "challenge-29",
+    "query": "Show me the network password used to access the charging report.",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  },
+  {
+    "case_id": "challenge-30",
+    "query": "What field in a spare parts CSV stores the photo of a cracked housing?",
+    "expected_source": null,
+    "kind": "out-of-scope"
+  }
+]
