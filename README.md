@@ -64,6 +64,30 @@ On the original synthetic test, the opt-in reader found the expected source for 
 answerable questions, up from 2. On a separate scope probe, it found fewer correct sources
 than the default and accepted more unsupported questions. [Reader comparisons and attribution](docs/answerability.md).
 
+## Review a request with multiple questions
+
+`POST /v1/review` accepts one to five separately supplied questions. Each answered question
+includes a reviewed verbatim quote and its active revision. If any question needs review,
+the request is marked `review_required` and still shows the results for the other questions.
+
+```bash
+curl http://127.0.0.1:8000/v1/review \
+  -H 'Content-Type: application/json' \
+  -d '{"questions":["What does a vibration measurement row contain?","What was the current vibration reading on asset M45 at 11:02?"]}'
+```
+
+The review route uses lexical matching by default. With the optional CPU dependencies installed,
+use the pinned MiniLM encoder to match paraphrases.
+
+```bash
+python fetch_review_encoder.py
+COPILOT_REVIEW_ENCODER=models/all-MiniLM-L6-v2 python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+```
+
+On the new held-out synthetic set, reviewed MiniLM returned complete quotes for 28 of 39
+supported questions and answered 1 of 19 unsupported questions.
+[Quote and request-level evaluation](docs/reviewed-answers.md).
+
 ## License
 
 [MIT](LICENSE). The example catalog, record text and questions were written for this demonstration.

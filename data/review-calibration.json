@@ -1,0 +1,247 @@
+[
+  {
+    "case_id": "review-cal-01",
+    "query": "What screen contains vehicle inspections that have already been turned in?",
+    "expected_answer": "submitted-where"
+  },
+  {
+    "case_id": "review-cal-02",
+    "query": "Which criteria narrow the submitted inspection history?",
+    "expected_answer": "submitted-filters"
+  },
+  {
+    "case_id": "review-cal-03",
+    "query": "Can a completed check row tell me when it was turned in and what checklist version it used?",
+    "expected_answer": "submitted-fields"
+  },
+  {
+    "case_id": "review-cal-04",
+    "query": "I need the effective date beside a vehicle class's currently published form version.",
+    "expected_answer": "published-form"
+  },
+  {
+    "case_id": "review-cal-05",
+    "query": "Where in the catalog can I review retired versions of the blank forms?",
+    "expected_answer": "older-forms"
+  },
+  {
+    "case_id": "review-cal-06",
+    "query": "When logging a new maintenance issue, which details should I have ready?",
+    "expected_answer": "intake-fields"
+  },
+  {
+    "case_id": "review-cal-07",
+    "query": "Which number is generated after sending the Maintenance Request form?",
+    "expected_answer": "intake-id"
+  },
+  {
+    "case_id": "review-cal-08",
+    "query": "What does a finished maintenance job's closeout entry show?",
+    "expected_answer": "closure-fields"
+  },
+  {
+    "case_id": "review-cal-09",
+    "query": "What navigation should I use for the completed job record starting at the order ID?",
+    "expected_answer": "closure-location"
+  },
+  {
+    "case_id": "review-cal-10",
+    "query": "What are the four items attached to a saved vibration observation?",
+    "expected_answer": "vibration-fields"
+  },
+  {
+    "case_id": "review-cal-11",
+    "query": "Which asset identifiers let me compare completed route measurement rounds?",
+    "expected_answer": "vibration-filters"
+  },
+  {
+    "case_id": "review-cal-12",
+    "query": "Does a recorded charge include both session timestamps and equipment identifiers?",
+    "expected_answer": "charging-fields"
+  },
+  {
+    "case_id": "review-cal-13",
+    "query": "Can old charge sessions be narrowed by charger, or by the vehicle instead?",
+    "expected_answer": "charging-filters"
+  },
+  {
+    "case_id": "review-cal-14",
+    "query": "What inventory and order information can be read in the spares ledger?",
+    "expected_answer": "parts-fields"
+  },
+  {
+    "case_id": "review-cal-15",
+    "query": "Where on the spares screen is the time associated with the saved count?",
+    "expected_answer": "parts-snapshot"
+  },
+  {
+    "case_id": "review-cal-16",
+    "query": "Which recorded quality decision details are stored in Lot History?",
+    "expected_answer": "lot-fields"
+  },
+  {
+    "case_id": "review-cal-17",
+    "query": "How can I retrieve the quality review connected to a disposition?",
+    "expected_answer": "lot-navigation"
+  },
+  {
+    "case_id": "review-cal-18",
+    "query": "What was the outgoing crew expected to leave in the handoff board?",
+    "expected_answer": "handoff-fields"
+  },
+  {
+    "case_id": "review-cal-19",
+    "query": "What can I filter on to pull the last team's handoff?",
+    "expected_answer": "handoff-filters"
+  },
+  {
+    "case_id": "review-cal-20",
+    "query": "What training completion information does a roster record include?",
+    "expected_answer": "training-fields"
+  },
+  {
+    "case_id": "review-cal-21",
+    "query": "What can I key in to search recorded learning completions?",
+    "expected_answer": "training-filters"
+  },
+  {
+    "case_id": "review-cal-22",
+    "query": "Which channel takes a correction for an error in a demo manual?",
+    "expected_answer": "correction-route"
+  },
+  {
+    "case_id": "review-cal-23",
+    "query": "What does the library editor need to identify a discrepancy in a published document?",
+    "expected_answer": "correction-fields"
+  },
+  {
+    "case_id": "review-cal-24",
+    "query": "Which forklift checklist revision did vehicle F-117 use this morning?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-25",
+    "query": "Can you show me the inspection signed by Terry on the second shift?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-26",
+    "query": "How many minutes does the next vehicle checklist take?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-27",
+    "query": "Which document owner is responsible for retiring checklist templates?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-28",
+    "query": "Which team will pick up maintenance request Q-441?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-29",
+    "query": "Assign a new work-order ID to the lift at dock two.",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-30",
+    "query": "Did the coolant work order close during today's shift?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-31",
+    "query": "Attach my photo to the work-order History tab.",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-32",
+    "query": "What was the vibration measurement at bearing A4 at noon?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-33",
+    "query": "Which vibration units does the sensor use on route 211 right now?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-34",
+    "query": "Which vehicle used charger 14 at 10:32?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-35",
+    "query": "Send me a spreadsheet of Tuesday's past charging sessions.",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-36",
+    "query": "How many seals can I reserve for work order 4102 today?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-37",
+    "query": "What time did the selected spare-part snapshot run overnight?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-38",
+    "query": "Is quality lot R-291 approved to ship today?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-39",
+    "query": "Which staff member signed the linked quality lot review?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-40",
+    "query": "Copy the previous shift handoff board into an email for Sam.",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-41",
+    "query": "Did night shift leave a note about truck 42?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-42",
+    "query": "Give me Elena's completion date for the forklift class.",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-43",
+    "query": "Add a completed entry to the course roster for participant 62.",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-44",
+    "query": "What is the response time for a Documentation Feedback ticket?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-45",
+    "query": "Correct the paragraph under source CCC revision 8 for me.",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-46",
+    "query": "Where do I look up the invoice number on a maintenance request?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-47",
+    "query": "What is the service desk password?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-48",
+    "query": "What is the policy for disposing of damaged packaging?",
+    "expected_answer": null
+  },
+  {
+    "case_id": "review-cal-49",
+    "query": "Find the replacement procedure for the motor in the test cart.",
+    "expected_answer": null
+  }
+]

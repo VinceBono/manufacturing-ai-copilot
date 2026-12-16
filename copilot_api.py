@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
 from copilot import DATA, Answer, Query, SearchIndex, fit_policy, load_cases
+from reviewed_lookup import ReviewedLookup, ReviewRequest, ReviewResult, review_questions
 
 WEB = Path(__file__).resolve().parent / "web"
 
@@ -29,7 +30,12 @@ class Source(BaseModel):
     excerpt: str
 
 
-def create_app(data: Path = DATA, *, model_directory: Path | None = None) -> FastAPI:
+def create_app(
+    data: Path = DATA,
+    *,
+    model_directory: Path | None = None,
+    review_encoder_directory: Path | None = None,
+) -> FastAPI:
     """Load an immutable index and a calibration policy for the app's lifetime."""
 
     @asynccontextmanager
@@ -38,6 +44,19 @@ def create_app(data: Path = DATA, *, model_directory: Path | None = None) -> Fas
         calibration = load_cases(data / "calibration.json", index)
         service.state.index = index
         service.state.policy = fit_policy(index, calibration)
+        catalog = data / "reviewed-answers.json"
+        review_calibration = data / "review-calibration.json"
+        encoder = review_encoder_directory or os.getenv("COPILOT_REVIEW_ENCODER")
+        service.state.reviewed = (
+            ReviewedLookup(
+                index,
+                catalog,
+                review_calibration,
+                encoder_directory=Path(encoder) if encoder else None,
+            )
+            if catalog.exists() or review_calibration.exists() or encoder
+            else None
+        )
         service.state.reader = None
         model_path = model_directory or os.getenv("COPILOT_READER_MODEL")
         if model_path:
@@ -87,6 +106,13 @@ def create_app(data: Path = DATA, *, model_directory: Path | None = None) -> Fas
         # Retrieval assigns authority to one source. The reader can abstain but does not change it.
         reading = reader.read(request.query, hits[:1])
         return decide_extractive(hits, reading, service.state.reader_threshold)
+
+    @service.post("/v1/review", response_model_exclude_none=True)
+    def review(request: ReviewRequest) -> ReviewResult:
+        reviewed = service.state.reviewed
+        if reviewed is None:
+            raise HTTPException(status_code=503, detail="Reviewed evidence is unavailable.")
+        return review_questions(request.questions, reviewed.decide)
 
     @service.get("/v1/sources/{source_id}/{revision}")
     def get_source(source_id: str, revision: int) -> Source:

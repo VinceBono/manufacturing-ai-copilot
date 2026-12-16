@@ -21,6 +21,7 @@ jobs:
       - run: python -m pytest -q
       - run: python demo.py
       - run: python evaluate_copilot.py
+      - run: python evaluate_reviewed_lookup.py --output artifacts/reviewed-lexical.json
       - name: Exercise the cited lookup API
         run: |
           python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8765 &
@@ -32,6 +33,10 @@ jobs:
             -d '{"query":"How do I locate a previous battery charging session?"}' \
             http://127.0.0.1:8765/v1/ask --output artifacts/lookup.json
           python -c 'import json; from pathlib import Path; response = json.loads(Path("artifacts/lookup.json").read_text()); assert response["status"] == "answered" and response["citation"]["source_id"] == "charging-history"'
+          curl --fail --silent --show-error -H 'Content-Type: application/json' \
+            -d '{"questions":["What does a vibration measurement row contain?","Which charger was used? When did asset M45 start charging today?"]}' \
+            http://127.0.0.1:8765/v1/review --output artifacts/reviewed-lookup.json
+          python -c 'import json; from pathlib import Path; result = json.loads(Path("artifacts/reviewed-lookup.json").read_text()); assert result["status"] == "review_required" and result["results"][0]["citation"]["source_id"] == "vibration-history" and result["results"][1]["reason"] == "compound_question"'
       - name: Upload synthetic evaluation
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -60,8 +65,36 @@ jobs:
           pip install -r requirements-qa.txt -c constraints-qa-py312-linux.txt
       - run: python fetch_reader.py
       - run: python evaluate_answerability.py --model-dir models/minilm-squad2
+      - run: python fetch_review_encoder.py
+      - name: Compare supported quotes and request completion
+        run: |
+          python evaluate_reviewed_lookup.py --model-dir models/minilm-squad2 \
+            --review-encoder models/all-MiniLM-L6-v2 --output artifacts/reviewed-full.json
+      - name: Exercise the local MiniLM review API
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from fastapi.testclient import TestClient
+          from copilot_api import create_app
+
+          with TestClient(create_app(review_encoder_directory=Path("models/all-MiniLM-L6-v2"))) as client:
+              response = client.post("/v1/review", json={"questions": [
+                  "Which identifiers and times are stored in a historical battery charge record?",
+                  "Which charger was used? When did asset M45 start charging today?",
+              ]})
+              response.raise_for_status()
+              result = response.json()
+              assert result["status"] == "review_required"
+              assert result["results"][0]["citation"]["source_id"] == "charging-history"
+              assert result["results"][1]["reason"] == "compound_question"
+          PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: reader-evaluation
           path: artifacts/reader-evaluation.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: reviewed-copilot-evaluation
+          path: artifacts/reviewed-full.json
           if-no-files-found: error

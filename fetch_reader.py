@@ -23,9 +23,9 @@ def checksum(path: Path) -> str:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
-def fetch(output: Path) -> None:
+def fetch_checkpoint(output: Path, model_id: str, revision: str, files: dict[str, str]) -> None:
     output.mkdir(parents=True, exist_ok=True)
-    for name, expected in FILES.items():
+    for name, expected in files.items():
         target = output / name
         if target.exists():
             if checksum(target) != expected:
@@ -33,7 +33,7 @@ def fetch(output: Path) -> None:
                     f"{target} differs from the pinned checkpoint. Use a fresh directory."
                 )
             continue
-        url = f"https://huggingface.co/{MODEL_ID}/resolve/{MODEL_REVISION}/{name}"
+        url = f"https://huggingface.co/{model_id}/resolve/{revision}/{name}"
         with tempfile.TemporaryDirectory(dir=output) as temporary:
             staged = Path(temporary) / name
             with urlopen(url, timeout=30) as incoming, staged.open("wb") as outgoing:
@@ -41,6 +41,10 @@ def fetch(output: Path) -> None:
             if checksum(staged) != expected:
                 raise ValueError(f"Checksum mismatch for {name}.")
             staged.replace(target)
+
+
+def fetch(output: Path) -> None:
+    fetch_checkpoint(output, MODEL_ID, MODEL_REVISION, FILES)
 
 
 def main() -> None:

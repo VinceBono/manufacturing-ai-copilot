@@ -4,7 +4,7 @@ import hashlib
 from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Protocol
 
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt, StringConstraints, TypeAdapter
@@ -57,7 +57,10 @@ class Answer(BaseModel):
     evidence: str | None = None
     citation: Citation | None = None
     answer_span: str | None = None
-    reason: Literal["no_match", "low_score", "close_matches", "unsupported_span"] | None = None
+    reason: (
+        Literal["no_match", "low_score", "close_matches", "unsupported_span", "compound_question"]
+        | None
+    ) = None
     related_sources: tuple[Citation, ...] | None = None
 
 
@@ -74,6 +77,10 @@ def cite(passage: Passage) -> Citation:
 class Hit:
     passage: Passage
     score: float
+
+
+class Ranker(Protocol):
+    def rank(self, query: str) -> tuple[Hit, ...]: ...
 
 
 @dataclass(frozen=True)
@@ -165,7 +172,7 @@ def load_cases(path: Path, index: SearchIndex) -> tuple[LabeledQuery, ...]:
     return cases
 
 
-def fit_policy(index: SearchIndex, calibration: tuple[LabeledQuery, ...]) -> ReviewPolicy:
+def fit_policy(index: Ranker, calibration: tuple[LabeledQuery, ...]) -> ReviewPolicy:
     """Choose score and margin cutoffs from calibration queries only."""
     records = [
         (hits[0].score, top_margin(hits), hits[0].passage.source_id == case.expected_source)
