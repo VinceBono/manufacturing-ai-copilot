@@ -245,3 +245,40 @@ async def test_api_rate_limits_answer_requests():
             for _ in range(3)
         ]
     assert codes == [200, 200, 429]
+
+
+def test_returned_quotes_are_the_records_text_not_the_models(index):
+    hits = hits_for(index)
+    target = hits[0].passage
+    first = target.excerpt.split()[:5]
+    doctored = " <b>NOT</b> ".join([" ".join(first[:2]), " ".join(first[2:])])
+    draft = Draft(source_id=target.source_id, answer="x", quotes=(doctored,))
+    # Inserted words ("b not b") are not in the record, so the quote fails outright.
+    assert decide_generated("q", hits, Scripted(draft)).reason == "unverified_quote"
+    plain = Draft(
+        source_id=target.source_id, answer="x", quotes=(f"  {' '.join(first).upper()}!! ",)
+    )
+    result = decide_generated("q", hits, Scripted(plain))
+    assert result.status == "answered"
+    assert result.quotes[0] in target.excerpt
+    assert "!!" not in result.quotes[0]
+
+
+@pytest.mark.anyio
+async def test_global_limit_caps_requests_regardless_of_client_address():
+    app = create_app(ask_limit_per_minute=100, global_limit_per_minute=2)
+    async with (
+        app.router.lifespan_context(app),
+        AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as client,
+    ):
+        codes = [
+            (
+                await client.post(
+                    "/v1/ask",
+                    json={"query": "charging history"},
+                    headers={"X-Forwarded-For": f"10.0.0.{n}"},
+                )
+            ).status_code
+            for n in range(3)
+        ]
+    assert codes == [200, 200, 429]

@@ -161,21 +161,31 @@ def load_generator(name: str, model: str | None = None) -> Generator:
     raise ValueError(f"Unknown generator {name!r}; use 'anthropic' or 'ollama'.")
 
 
-def words(text: str) -> list[str]:
-    return re.findall(r"[\w'-]+", text.casefold())
+WORD = re.compile(r"[\w'-]+")
+
+
+def quote_span(quote: str, excerpt: str) -> str | None:
+    """Return the excerpt's own text for a quote that is a run of whole words from it.
+
+    Case and punctuation are ignored when matching, so a quote cannot start or end
+    mid-word (cutting "not" out of "cannot" fails). The returned text is sliced from
+    the trusted excerpt, never the model's string, so nothing the model added between
+    words reaches the reader.
+    """
+    quoted = [w.casefold() for w in WORD.findall(quote)]
+    tokens = list(WORD.finditer(excerpt))
+    source = [t.group().casefold() for t in tokens]
+    size = len(quoted)
+    if size < MIN_QUOTE_WORDS:
+        return None
+    for i in range(len(source) - size + 1):
+        if source[i : i + size] == quoted:
+            return excerpt[tokens[i].start() : tokens[i + size - 1].end()]
+    return None
 
 
 def verified_quote(quote: str, excerpt: str) -> bool:
-    """A quote counts only if it is a run of whole words, in order, from the excerpt.
-
-    Case and punctuation are ignored, so a quote cannot start or end mid-word
-    (cutting "not" out of "cannot" fails) and is at least MIN_QUOTE_WORDS long.
-    """
-    quoted, source = words(quote), words(excerpt)
-    size = len(quoted)
-    return size >= MIN_QUOTE_WORDS and any(
-        source[i : i + size] == quoted for i in range(len(source) - size + 1)
-    )
+    return quote_span(quote, excerpt) is not None
 
 
 def decide_generated(
@@ -196,17 +206,13 @@ def decide_generated(
     passage = next((h.passage for h in shown if h.passage.source_id == draft.source_id), None)
     # shortcut: quotes prove the evidence exists, not that the paraphrase is faithful;
     # add an entailment check before letting the answer text stand on its own.
-    if (
-        passage is None
-        or not (draft.answer or "").strip()
-        or not draft.quotes
-        or not all(verified_quote(quote, passage.excerpt) for quote in draft.quotes)
-    ):
+    spans = tuple(quote_span(quote, passage.excerpt) for quote in draft.quotes) if passage else ()
+    if passage is None or not (draft.answer or "").strip() or not spans or None in spans:
         return Answer(status="abstained", reason="unverified_quote", related_sources=related)
     return Answer(
         status="answered",
         evidence=passage.excerpt,
         citation=cite(passage),
         generated_answer=draft.answer.strip(),
-        quotes=draft.quotes,
+        quotes=spans,
     )

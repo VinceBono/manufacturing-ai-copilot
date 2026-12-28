@@ -19,8 +19,11 @@ the verified quotes first and labels the model's sentence as an unverified summa
 When `COPILOT_GENERATOR` is set it replaces the default gate and the optional reader for
 `/v1/ask`; `/v1/review` keeps its own matching. Questions and passages are HTML-escaped before
 they reach the model, so a question cannot forge a passage. `/v1/ask` and `/v1/review` allow
-30 requests per minute per client address (`COPILOT_ASK_LIMIT_PER_MINUTE`), held in process
-memory. Model calls time out after 30 seconds (Claude, one retry) or 60 seconds (Ollama).
+30 requests per minute per client address (`COPILOT_ASK_LIMIT_PER_MINUTE`) and 120 per minute
+across all clients (`COPILOT_GLOBAL_LIMIT_PER_MINUTE`), held in process memory. Run uvicorn with
+`--no-proxy-headers` unless a proxy that overwrites `X-Forwarded-For` sits in front; otherwise a
+local client can spoof its address. Returned quotes are sliced from the record itself, so
+nothing the model writes between quoted words is shown as a quote. Model calls time out after 30 seconds (Claude, one retry) or 60 seconds (Ollama).
 
 Providers: `anthropic` uses the official SDK with `claude-opus-5-5`, structured JSON output and
 the server-side refusal fallback (`fallbacks: "default"`). `ollama` calls a local Ollama server

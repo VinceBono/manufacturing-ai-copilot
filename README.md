@@ -74,12 +74,12 @@ which records the model may see.
 
 ```bash
 # Local model through Ollama; nothing leaves the machine.
-COPILOT_GENERATOR=ollama COPILOT_OLLAMA_MODEL=llama3.1:8b python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+COPILOT_GENERATOR=ollama COPILOT_OLLAMA_MODEL=llama3.1:8b python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 
 # Claude (claude-opus-5-5 with server-side refusal fallback).
 python -m pip install -r requirements-llm.txt
 ant auth login   # or set ANTHROPIC_API_KEY
-COPILOT_GENERATOR=anthropic python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+COPILOT_GENERATOR=anthropic python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 
 python evaluate_generation.py --provider ollama --model llama3.1:8b
 ```

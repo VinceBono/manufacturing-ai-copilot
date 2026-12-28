@@ -20,6 +20,8 @@ from reviewed_lookup import ReviewedLookup, ReviewRequest, ReviewResult, review_
 
 WEB = Path(__file__).resolve().parent / "web"
 ASK_LIMIT_PER_MINUTE = int(os.getenv("COPILOT_ASK_LIMIT_PER_MINUTE", "30"))
+# Applies to all clients together, so spoofed client addresses cannot multiply model calls.
+GLOBAL_LIMIT_PER_MINUTE = int(os.getenv("COPILOT_GLOBAL_LIMIT_PER_MINUTE", "120"))
 
 
 class RateLimiter:
@@ -64,6 +66,7 @@ def create_app(
     review_encoder_directory: Path | None = None,
     generator: Generator | None = None,
     ask_limit_per_minute: int = ASK_LIMIT_PER_MINUTE,
+    global_limit_per_minute: int = GLOBAL_LIMIT_PER_MINUTE,
 ) -> FastAPI:
     """Load an immutable index and a calibration policy for the app's lifetime."""
 
@@ -106,9 +109,11 @@ def create_app(
     )
     service.mount("/assets", StaticFiles(directory=WEB), name="assets")
     limiter = RateLimiter(ask_limit_per_minute)
+    overall = RateLimiter(global_limit_per_minute)
 
     def check_rate(http: Request) -> None:
-        if not limiter.allow(http.client.host if http.client else "unknown"):
+        client = http.client.host if http.client else "unknown"
+        if not (overall.allow("all") and limiter.allow(client)):
             raise HTTPException(status_code=429, detail="Too many requests. Try again shortly.")
 
     @service.get("/", include_in_schema=False)
