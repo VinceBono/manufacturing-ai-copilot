@@ -15,7 +15,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt -c constraints-py312-linux.txt
 python -m pytest -q
 python evaluate_copilot.py
-python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 ```
 
 Open [the local interface](http://127.0.0.1:8000/) or [the API reference](http://127.0.0.1:8000/docs).
@@ -57,7 +57,7 @@ python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-qa.txt -c constraints-qa-py312-linux.txt
 python fetch_reader.py
 python evaluate_answerability.py --model-dir models/minilm-squad2
-COPILOT_READER_MODEL=models/minilm-squad2 python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+COPILOT_READER_MODEL=models/minilm-squad2 python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 ```
 
 On the original synthetic test, the opt-in reader found the expected source for 9 of 18
@@ -116,7 +116,7 @@ use the pinned MiniLM encoder to match paraphrases.
 
 ```bash
 python fetch_review_encoder.py
-COPILOT_REVIEW_ENCODER=models/all-MiniLM-L6-v2 python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+COPILOT_REVIEW_ENCODER=models/all-MiniLM-L6-v2 python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 ```
 
 On the new held-out synthetic set, reviewed MiniLM returned complete quotes for 28 of 39

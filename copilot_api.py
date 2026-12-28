@@ -36,13 +36,26 @@ class RateLimiter:
         self.limit, self.window = limit, window
         self._calls: dict[str, deque[float]] = defaultdict(deque)
 
-    def has_room(self, key: str, now: float) -> bool:
-        calls = self._calls[key]
+    SWEEP_AT = 1024
+
+    def _prune(self, key: str, now: float) -> deque[float] | None:
+        calls = self._calls.get(key)
         while calls and now - calls[0] >= self.window:
             calls.popleft()
-        return len(calls) < self.limit
+        if calls is not None and not calls:
+            del self._calls[key]
+            return None
+        return calls
+
+    def has_room(self, key: str, now: float) -> bool:
+        """Check without storing anything, so refused or unseen keys cost no memory."""
+        calls = self._prune(key, now)
+        return (len(calls) if calls else 0) < self.limit
 
     def record(self, key: str, now: float) -> None:
+        if len(self._calls) >= self.SWEEP_AT:
+            for stale in list(self._calls):
+                self._prune(stale, now)
         self._calls[key].append(now)
 
 
@@ -129,7 +142,8 @@ def create_app(
 
     def check_rate(http: Request) -> None:
         client = http.client.host if http.client else "unknown"
-        if not allow_all(((limiter, client), (overall, "all")), rate_lock):
+        # Global first: a refusal there never touches the per-client table.
+        if not allow_all(((overall, "all"), (limiter, client)), rate_lock):
             raise HTTPException(status_code=429, detail="Too many requests. Try again shortly.")
 
     @service.get("/", include_in_schema=False)

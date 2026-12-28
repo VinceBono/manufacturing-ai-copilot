@@ -1,3 +1,4 @@
+import time
 from dataclasses import dataclass
 
 import pytest
@@ -296,3 +297,17 @@ def test_a_client_over_its_own_limit_does_not_use_the_shared_budget():
 
     assert [ask("noisy") for _ in range(5)] == [True, True, False, False, False]
     assert ask("other") is True  # refused calls above were never counted globally
+
+
+def test_rate_limiter_does_not_store_refused_or_expired_clients():
+    import threading
+
+    from copilot_api import RateLimiter, allow_all
+
+    per_client, overall, lock = RateLimiter(5), RateLimiter(1), threading.Lock()
+    checks = lambda client: ((overall, "all"), (per_client, client))  # noqa: E731
+    assert allow_all(checks("a"), lock)
+    assert not any(allow_all(checks(f"spoofed-{n}"), lock) for n in range(100))
+    assert set(per_client._calls) == {"a"}  # refused addresses left no entries
+    assert per_client.has_room("a", now=time.monotonic() + 61)  # window expired
+    assert per_client._calls == {}
