@@ -1,6 +1,7 @@
 """Local HTTP interface for revisioned maintenance evidence lookup."""
 
 import os
+import threading
 import time
 from collections import defaultdict, deque
 from collections.abc import AsyncIterator
@@ -35,14 +36,28 @@ class RateLimiter:
         self.limit, self.window = limit, window
         self._calls: dict[str, deque[float]] = defaultdict(deque)
 
-    def allow(self, key: str, now: float | None = None) -> bool:
-        now = time.monotonic() if now is None else now
+    def has_room(self, key: str, now: float) -> bool:
         calls = self._calls[key]
         while calls and now - calls[0] >= self.window:
             calls.popleft()
-        if len(calls) >= self.limit:
+        return len(calls) < self.limit
+
+    def record(self, key: str, now: float) -> None:
+        self._calls[key].append(now)
+
+
+def allow_all(checks: tuple[tuple[RateLimiter, str], ...], lock: threading.Lock) -> bool:
+    """Admit a call only if every window has room, then count it in all of them.
+
+    A refused call is counted nowhere, so one client over its own limit cannot
+    use up the shared budget. The lock covers sync routes in FastAPI's threadpool.
+    """
+    now = time.monotonic()
+    with lock:
+        if not all(limiter.has_room(key, now) for limiter, key in checks):
             return False
-        calls.append(now)
+        for limiter, key in checks:
+            limiter.record(key, now)
         return True
 
 
@@ -110,10 +125,11 @@ def create_app(
     service.mount("/assets", StaticFiles(directory=WEB), name="assets")
     limiter = RateLimiter(ask_limit_per_minute)
     overall = RateLimiter(global_limit_per_minute)
+    rate_lock = threading.Lock()
 
     def check_rate(http: Request) -> None:
         client = http.client.host if http.client else "unknown"
-        if not (overall.allow("all") and limiter.allow(client)):
+        if not allow_all(((limiter, client), (overall, "all")), rate_lock):
             raise HTTPException(status_code=429, detail="Too many requests. Try again shortly.")
 
     @service.get("/", include_in_schema=False)

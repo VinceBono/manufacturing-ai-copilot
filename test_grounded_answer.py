@@ -282,3 +282,17 @@ async def test_global_limit_caps_requests_regardless_of_client_address():
             for n in range(3)
         ]
     assert codes == [200, 200, 429]
+
+
+def test_a_client_over_its_own_limit_does_not_use_the_shared_budget():
+    import threading
+
+    from copilot_api import RateLimiter, allow_all
+
+    per_client, overall, lock = RateLimiter(2), RateLimiter(3), threading.Lock()
+
+    def ask(client):
+        return allow_all(((per_client, client), (overall, "all")), lock)
+
+    assert [ask("noisy") for _ in range(5)] == [True, True, False, False, False]
+    assert ask("other") is True  # refused calls above were never counted globally
