@@ -64,16 +64,32 @@ form.addEventListener("submit", async event => {
     sources.className = "sources";
     if (result.status === "answered") {
       status.textContent = "Quoted from the cited record.";
-      if (result.answer_span) {
+      if (result.generated_answer) {
+        status.textContent = "Quotes verified in the cited record. The summary below them is not.";
+        for (const text of result.quotes ?? []) {
+          const quote = document.createElement("blockquote");
+          quote.textContent = text;
+          evidence.append(quote);
+        }
+        const note = document.createElement("p");
+        note.className = "source-note";
+        note.textContent = `Unverified model summary: ${result.generated_answer}`;
+        evidence.append(note);
+      } else if (result.answer_span) {
         const span = document.createElement("p");
         span.className = "source-title";
         span.textContent = result.answer_span;
         evidence.append(span);
       }
-      const quote = document.createElement("blockquote");
-      quote.textContent = result.evidence;
-      evidence.append(quote);
+      if (!result.generated_answer) {
+        const quote = document.createElement("blockquote");
+        quote.textContent = result.evidence;
+        evidence.append(quote);
+      }
       sources.append(sourceCard(result.citation));
+    } else if (result.reason === "generator_unavailable") {
+      status.textContent = "The answer model is unavailable. Review these related records.";
+      for (const citation of result.related_sources ?? []) sources.append(sourceCard(citation));
     } else if (result.reason === "action_requested") {
       status.textContent = "This action request needs a person to review it. Ask how to do it to look up the procedure.";
     } else {

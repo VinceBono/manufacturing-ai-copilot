@@ -64,6 +64,41 @@ On the original synthetic test, the opt-in reader found the expected source for 
 answerable questions, up from 2. On a separate scope probe, it found fewer correct sources
 than the default and accepted more unsupported questions. [Reader comparisons and attribution](docs/answerability.md).
 
+## Optional LLM-written answers with a quote check
+
+An opt-in generator lets a language model read the top three retrieved passages and either
+decline or write a short answer from one of them. The model must copy supporting quotes
+word for word. If any quote is missing from the chosen passage, or the passage was not
+retrieved, the copilot abstains and lists the related records. Retrieval still decides
+which records the model may see.
+
+```bash
+# Local model through Ollama; nothing leaves the machine.
+COPILOT_GENERATOR=ollama COPILOT_OLLAMA_MODEL=llama3.1:8b python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+
+# Claude (claude-opus-5-5 with server-side refusal fallback).
+python -m pip install -r requirements-llm.txt
+ant auth login   # or set ANTHROPIC_API_KEY
+COPILOT_GENERATOR=anthropic python -m uvicorn copilot_api:app --host 127.0.0.1 --port 8000
+
+python evaluate_generation.py --provider ollama --model llama3.1:8b
+```
+
+On the same 34 held-out synthetic questions, both local models answered far more supported
+questions than the retrieval gate. Neither answered more unsupported questions or returned a
+wrong source.
+
+| Approach | Correctly answered | Unsupported questions answered |
+| --- | ---: | ---: |
+| Hybrid retrieval with abstention | 2/18 | 1/16 |
+| Quote-checked answers, Llama 3.1 8B (local) | 16/18 | 1/16 |
+| Quote-checked answers, Gemma 4 E4B (local) | 15/18 | 1/16 |
+
+The quote check proves the cited evidence exists. It does not prove the model's sentence is
+faithful to it: in the one unsupported case, each model attached real quotes to a claim the
+record does not make. The web page therefore shows the quotes first and labels the model's
+sentence as an unverified summary. [Protocol, failure cases and limits](docs/generation.md).
+
 ## Review a request with multiple questions
 
 `POST /v1/review` accepts one to five separately supplied questions. Each answered question
