@@ -57,6 +57,8 @@ class Answer(BaseModel):
     evidence: str | None = None
     citation: Citation | None = None
     answer_span: str | None = None
+    generated_answer: str | None = None
+    quotes: tuple[str, ...] | None = None
     reason: (
         Literal[
             "no_match",
@@ -65,6 +67,9 @@ class Answer(BaseModel):
             "unsupported_span",
             "compound_question",
             "action_requested",
+            "llm_declined",
+            "unverified_quote",
+            "generator_unavailable",
         ]
         | None
     ) = None
